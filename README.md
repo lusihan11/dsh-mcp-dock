@@ -44,17 +44,26 @@ MCP 协议（`initialize` / `tools/list` / `tools/call`）已经统一了。没�
 
 ## 安装
 
-> 当前渠道：**GitHub 直装（v0.1.0）**。npm 包与插件市场收录在流程中，发布后本节会更新。
+> 当前渠道：**npm 已发布 `dsh-mcp-dock@0.1.1`**，也可从 GitHub 直装。插件市场收录在流程中。
 
-### 方式一：从 GitHub 克隆
+### 方式一：npm 取包
+
+```bash
+mkdir -p /tmp/dsh-mcp-dock && cd /tmp/dsh-mcp-dock
+npm pack dsh-mcp-dock@0.1.1
+tar -xzf dsh-mcp-dock-0.1.1.tgz
+# 解出的 package/ 目录就是插件本体，按「方式三」第 1–3 步放进 profile
+```
+
+### 方式二：从 GitHub 克隆
 
 ```bash
 git clone https://github.com/lusihan11/dsh-mcp-dock.git
 ```
 
-然后按下面「方式二」的第 1–3 步放到 profile 里。
+然后按下面「方式三」的第 1–3 步放到 profile 里。
 
-### 方式二：手动放包
+### 方式三：手动放包
 
 ```bash
 # 1. 放到 profile 的 node_modules

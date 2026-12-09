@@ -44,7 +44,16 @@ Not a replacement — a dock turns "not installed" into "working", end to end.
 
 ## Install
 
-> Current channel: **straight from GitHub (v0.1.0)**. The npm package and plugin-market listing are in progress; this section will be updated once they land.
+> Current channels: **npm `dsh-mcp-dock@0.1.1`** or straight from GitHub. Plugin-market listing is still in progress.
+
+### Via npm
+
+```bash
+mkdir -p /tmp/dsh-mcp-dock && cd /tmp/dsh-mcp-dock
+npm pack dsh-mcp-dock@0.1.1
+tar -xzf dsh-mcp-dock-0.1.1.tgz
+# the extracted package/ directory is the plugin itself — follow "Manually" steps 1–3
+```
 
 ### From GitHub
 
