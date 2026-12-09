@@ -77,7 +77,7 @@
           "source": {
             "type": "git",
             "url": "https://github.com/lusihan11/dsh-mcp-dock",
-            "commit": "d3e7ba040620eb54685891ddf830054256cf61c2"
+            "commit": "6d3617f7a4c6a4d88a4ac113b7dc0719e7216bbd"
           },
           "engines": {
             "dsh": ">=0.2.0-0 <0.4.0-0"
