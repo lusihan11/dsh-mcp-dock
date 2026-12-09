@@ -1,6 +1,6 @@
 {
   "name": "dsh-mcp-dock",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "One manifest, one bridge block, many MCP servers for DeepSeek Harness — install, toggle, doctor and call MCP servers from one panel.",
   "keywords": [
     "dsh-plugin",
