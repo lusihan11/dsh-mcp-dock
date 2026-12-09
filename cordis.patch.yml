@@ -1,0 +1,8 @@
+# dsh-mcp-dock bundle patch: mount the host half so the profile loader
+# knows this bundle. The visible UI lives in the web client half.
+- insert:
+    - id: dsh-mcp-dock
+      name: dsh-mcp-dock
+      config:
+        autoStart: true
+        port: 7788

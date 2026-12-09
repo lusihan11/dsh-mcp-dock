@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>mcp-dock · 拓展坞</title>
+<style>
+  :root { color-scheme: light dark; --bd: #d8d8d8; --dim: #777; --ok: #1a7f37; --bad: #b42318; }
+  @media (prefers-color-scheme: dark) { :root { --bd: #3a3a3a; --dim: #999; --ok: #4ac26b; --bad: #ff7b72; } }
+  * { box-sizing: border-box; }
+  body { font: 14px/1.5 ui-sans-serif, system-ui, "Segoe UI", "Microsoft YaHei", sans-serif; margin: 0; padding: 24px; }
+  h1 { font-size: 18px; margin: 0 0 4px; }
+  .sub { color: var(--dim); font-size: 12px; margin-bottom: 16px; word-break: break-all; }
+  table { border-collapse: collapse; width: 100%; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--bd); vertical-align: middle; }
+  th { font-weight: 600; font-size: 12px; color: var(--dim); text-transform: uppercase; letter-spacing: .04em; }
+  code { font: 12px ui-monospace, Consolas, monospace; }
+  .pill { display: inline-block; padding: 1px 7px; border-radius: 999px; font-size: 12px; border: 1px solid var(--bd); }
+  .ok { color: var(--ok); }
+  .bad { color: var(--bad); }
+  .dim { color: var(--dim); }
+  button { font: inherit; padding: 4px 12px; border-radius: 6px; border: 1px solid var(--bd); background: transparent; cursor: pointer; }
+  button:hover:not(:disabled) { border-color: var(--dim); }
+  button:disabled { opacity: .5; cursor: default; }
+  .row { display: flex; gap: 8px; align-items: center; margin-bottom: 16px; }
+  #msg { color: var(--dim); font-size: 12px; min-height: 18px; }
+  .src { max-width: 320px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .src a { color: inherit; }
+</style>
+</head>
+<body>
+<h1>mcp-dock · 拓展坞</h1>
+<div class="sub" id="patch"></div>
+<div class="row"><button id="reload">刷新</button><span id="msg"></span></div>
+<table>
+  <thead><tr><th>id</th><th>kind</th><th>版本</th><th>启用</th><th>patch 行</th><th>运行时</th><th>来源</th><th></th></tr></thead>
+  <tbody id="body"><tr><td colspan="8" class="dim">加载中…</td></tr></tbody>
+</table>
+<script>
+var STATE = null;
+function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+function msg(t) { document.getElementById('msg').textContent = t || ''; }
+function render() {
+  var body = document.getElementById('body');
+  body.innerHTML = '';
+  if (!STATE || !STATE.servers) return;
+  document.getElementById('patch').textContent = 'patch 文件：' + STATE.patch;
+  STATE.servers.forEach(function (s) {
+    var tr = el('tr');
+    tr.appendChild(el('td', '', s.id));
+    tr.appendChild(el('td', 'dim', s.kind));
+    tr.appendChild(el('td', 'dim', s.version));
+    var tdOn = el('td');
+    var b = el('button', '', s.installed ? '停用' : '启用');
+    b.onclick = function () { toggle(s.id, b); };
+    tdOn.appendChild(b);
+    tr.appendChild(tdOn);
+    var tdRow = el('td');
+    tdRow.appendChild(el('span', 'pill ' + (s.row ? 'ok' : 'dim'), s.row ? '有' : '无'));
+    tr.appendChild(tdRow);
+    var tdRt = el('td');
+    var rk = s.runtime === 'ok' ? 'ok' : 'bad';
+    tdRt.appendChild(el('span', rk, s.runtime));
+    tr.appendChild(tdRt);
+    var tdSrc = el('td', 'src');
+    if (s.source && /^https?:/.test(s.source)) {
+      var a = el('a', '', s.source); a.href = s.source; a.target = '_blank'; a.rel = 'noreferrer'; tdSrc.appendChild(a);
+    } else { tdSrc.textContent = s.source || '—'; }
+    tr.appendChild(tdSrc);
+    var tdD = el('td');
+    var d = el('button', '', '体检');
+    d.onclick = function () { doctor(s.id, d); };
+    tdD.appendChild(d);
+    tr.appendChild(tdD);
+    body.appendChild(tr);
+  });
+}
+function load() {
+  msg('读取中…');
+  fetch('/api/state').then(function (r) { return r.json(); }).then(function (j) {
+    STATE = j; msg(''); render();
+  }).catch(function (e) { msg('读不到状态：' + e.message); });
+}
+function toggle(id, btn) {
+  btn.disabled = true;
+  fetch('/api/toggle', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ id: id }) })
+    .then(function (r) { return r.json(); })
+    .then(function (j) {
+      btn.disabled = false;
+      if (!j.ok) { msg(j.error || '失败'); return; }
+      msg(id + (j.installed ? ' 已启用' : ' 已停用') + '（patch 已重写，DSH 热加载生效）');
+      if (j.state) { STATE = j.state; render(); } else { load(); }
+    }).catch(function (e) { btn.disabled = false; msg('失败：' + e.message); });
+}
+function doctor(id, btn) {
+  btn.disabled = true; btn.textContent = '体检中…';
+  fetch('/api/doctor', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ id: id }) })
+    .then(function (r) { return r.json(); })
+    .then(function (j) {
+      btn.disabled = false; btn.textContent = '体检';
+      if (!j.ok) { msg(j.error || '失败'); return; }
+      msg(id + '：' + j.verdict + (j.extra ? '（' + j.extra + '）' : ''));
+    }).catch(function (e) { btn.disabled = false; btn.textContent = '体检'; msg('失败：' + e.message); });
+}
+document.getElementById('reload').onclick = load;
+load();
+</script>
+</body>
+</html>

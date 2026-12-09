@@ -1,0 +1,59 @@
+{
+  "name": "dsh-mcp-dock",
+  "version": "0.1.0",
+  "description": "One manifest, one bridge block, many MCP servers for DeepSeek Harness — install, toggle, doctor and call MCP servers from one panel.",
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "mcp",
+    "mcp-client",
+    "cordis"
+  ],
+  "license": "MIT",
+  "type": "module",
+  "main": "lib/index.js",
+  "bin": {
+    "mcp-dock": "lib/dock.mjs"
+  },
+  "engines": {
+    "dsh": ">=0.2.0-0 <0.4.0-0",
+    "node": ">=22"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lusihan11/dsh-mcp-dock.git"
+  },
+  "bugs": {
+    "url": "https://github.com/lusihan11/dsh-mcp-dock/issues"
+  },
+  "homepage": "https://github.com/lusihan11/dsh-mcp-dock#readme",
+  "files": [
+    "lib",
+    "templates",
+    "cordis.patch.yml",
+    "README.md",
+    "README.en.md",
+    "LICENSE"
+  ],
+  "exports": {
+    ".": {
+      "default": "./lib/index.js"
+    },
+    "./client": {
+      "default": "./lib/client.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "dsh": {
+    "manifestVersion": 1,
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-locale"
+      ]
+    }
+  }
+}

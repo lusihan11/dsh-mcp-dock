@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-09T00:00:00.000Z",
+  "indexUrl": "https://mirrors.aliyun.com/pypi/simple/",
+  "reconcileUrl": "",
+  "servers": [
+    {
+      "id": "context7",
+      "serverName": "context7",
+      "title": "Context7",
+      "description": "按库名抓最新官方文档片段，喂给模型当上下文。零配置，npx 直跑。",
+      "github": "https://github.com/upstash/context7",
+      "kind": "npx",
+      "package": "@upstash/context7-mcp",
+      "version": "latest",
+      "toolCallTimeoutMs": 120000,
+      "startupTimeoutMs": 120000,
+      "installed": false
+    },
+    {
+      "id": "github-mcp-server",
+      "serverName": "github-mcp-server",
+      "title": "GitHub",
+      "description": "官方 GitHub MCP：仓库、Issue、PR、Actions。需要你自己的 PAT（fine-grained，只读 repo 即可）。",
+      "registryName": "io.github.github/github-mcp-server",
+      "github": "https://github.com/github/github-mcp-server",
+      "kind": "http",
+      "url": "https://api.githubcopilot.com/mcp/",
+      "headers": {},
+      "needsHeaders": [
+        "Authorization"
+      ],
+      "toolCallTimeoutMs": 120000,
+      "startupTimeoutMs": 120000,
+      "installed": false
+    },
+    {
+      "id": "autoclip",
+      "serverName": "autoclip",
+      "title": "AutoClip",
+      "description": "长视频自动出多平台成品、封面、发布文案和 ZIP 发布包。零 API Key 也能跑（本地 Whisper + ffmpeg）。",
+      "registryName": "io.github.zhouxiaoka/autoclip-mcp",
+      "github": "https://github.com/zhouxiaoka/autoclip",
+      "kind": "pip-venv",
+      "package": "autoclip-mcp",
+      "version": "1.6.9",
+      "command": "autoclip-mcp",
+      "toolCallTimeoutMs": 600000,
+      "startupTimeoutMs": 120000,
+      "installed": false
+    }
+  ]
+}
