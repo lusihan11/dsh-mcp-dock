@@ -44,9 +44,15 @@ Not a replacement — a dock turns "not installed" into "working", end to end.
 
 ## Install
 
-### Via the plugin market (after publish)
+> Current channel: **straight from GitHub (v0.1.0)**. The npm package and plugin-market listing are in progress; this section will be updated once they land.
 
-Search `dsh-mcp-dock` in DSH, install, restart.
+### From GitHub
+
+```bash
+git clone https://github.com/lusihan11/dsh-mcp-dock.git
+```
+
+Then follow steps 1–3 of "Manually" below to drop it into your profile.
 
 ### Manually
 

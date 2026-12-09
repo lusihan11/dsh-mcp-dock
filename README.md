@@ -44,9 +44,15 @@ MCP 协议（`initialize` / `tools/list` / `tools/call`）已经统一了。没�
 
 ## 安装
 
-### 方式一：插件市场（发布后）
+> 当前渠道：**GitHub 直装（v0.1.0）**。npm 包与插件市场收录在流程中，发布后本节会更新。
 
-DSH 里搜索 `dsh-mcp-dock` 安装，重启生效。
+### 方式一：从 GitHub 克隆
+
+```bash
+git clone https://github.com/lusihan11/dsh-mcp-dock.git
+```
+
+然后按下面「方式二」的第 1–3 步放到 profile 里。
 
 ### 方式二：手动放包
 
