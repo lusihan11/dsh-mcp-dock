@@ -44,7 +44,19 @@ MCP 协议（`initialize` / `tools/list` / `tools/call`）已经统一了。没�
 
 ## 安装
 
-> 当前渠道：**npm 已发布 `dsh-mcp-dock@0.1.1`**，也可从 GitHub 直装。插件市场收录在流程中。
+> 三个渠道：**DSH 插件市场**、**npm**、**GitHub 直装**。
+
+### 方式零：从 DSH 插件市场装（推荐）
+
+本仓库同时充当一个 format 1 的插件市场索引源：
+
+```
+https://lusihan11.github.io/dsh-mcp-dock/index.json
+```
+
+DSH 里 **插件 → 插件市场 → 索引源 → 添加** 上面这个 URL，索引会自动选中；搜 `MCP Dock` 或 `拓展坞`，点安装。
+
+> 为什么需要这一步：DSH 的插件市场默认不扫 npm，它读的是你配置的索引源列表（源码 `@deepseek-ai/dsh-plugin-market` 的 `indexes` 默认 `[]`）。这个 JSON 就是按它的 `parseMarketIndex` 规范生成的，已用官方校验器验过。
 
 ### 方式一：npm 取包
 
