@@ -1,0 +1,67 @@
+{
+  "format": 1,
+  "title": {
+    "en": "lusihan11 DSH plugins",
+    "zh": "lusihan11 的 DSH 插件"
+  },
+  "description": {
+    "en": "Self-published DSH plugins.",
+    "zh": "自建 DSH 插件索引。"
+  },
+  "metadata": {
+    "categories": {},
+    "labels": {},
+    "sortKeys": {}
+  },
+  "plugins": [
+    {
+      "name": "dsh-mcp-dock",
+      "title": {
+        "en": "MCP Dock",
+        "zh": "MCP 拓展坞"
+      },
+      "description": {
+        "en": "Manage external MCP servers for DSH as a plugin: install, enable/disable, health check and test-call, from a browser UI or the CLI. Starts with DSH.",
+        "zh": "把 MCP 服务器当插件管：安装、开关、体检、试调用，浏览器界面 + CLI 双入口，DSH 启动自动拉起。"
+      },
+      "author": "lusihan11",
+      "homepage": "https://github.com/lusihan11/dsh-mcp-dock",
+      "repository": {
+        "url": "https://github.com/lusihan11/dsh-mcp-dock"
+      },
+      "metadata": {
+        "keywords": [
+          "mcp",
+          "mcp-dock",
+          "dock",
+          "manager",
+          "marketplace"
+        ],
+        "labels": [],
+        "sortKeys": {}
+      },
+      "versions": [
+        {
+          "version": "0.1.0",
+          "publishTimestamp": 1796833463,
+          "source": {
+            "type": "npm"
+          },
+          "engines": {
+            "dsh": ">=0.2.0-0 <0.4.0-0"
+          }
+        },
+        {
+          "version": "0.1.1",
+          "publishTimestamp": 1796833780,
+          "source": {
+            "type": "npm"
+          },
+          "engines": {
+            "dsh": ">=0.2.0-0 <0.4.0-0"
+          }
+        }
+      ]
+    }
+  ]
+}
