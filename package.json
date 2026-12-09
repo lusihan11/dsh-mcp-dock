@@ -10,6 +10,7 @@
     "cordis"
   ],
   "license": "MIT",
+  "author": "lusihan11",
   "type": "module",
   "main": "lib/index.js",
   "bin": {
