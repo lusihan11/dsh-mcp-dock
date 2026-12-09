@@ -62,8 +62,8 @@ DSH 里 **插件 → 插件市场 → 索引源 → 添加** 上面这个 URL，
 
 ```bash
 mkdir -p /tmp/dsh-mcp-dock && cd /tmp/dsh-mcp-dock
-npm pack dsh-mcp-dock@0.1.1
-tar -xzf dsh-mcp-dock-0.1.1.tgz
+npm pack dsh-mcp-dock@0.1.3
+tar -xzf dsh-mcp-dock-0.1.3.tgz
 # 解出的 package/ 目录就是插件本体，按「方式三」第 1–3 步放进 profile
 ```
 
