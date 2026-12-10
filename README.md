@@ -278,7 +278,7 @@ mcp-dock update                    # 全升
 | kind | 怎么跑 | 关键字段 | 适合 |
 | --- | --- | --- | --- |
 | `npx` | `npx <package>@<version>` | `package`、`version` | 官方 TS/JS MCP，零安装 |
-| `pip-venv` | 托管 venv：`~/.dsh/mcp/<id>/venv` | `package`、`version`、`command` | Python MCP，依赖多、要隔离 |
+| `pip-venv` | 托管 venv：`~/.dsh/mcp/<id>/venv`，支持 `args` | `package`、`version`、`command`、`args` | Python MCP，依赖多、要隔离 |
 | `uvx` | `uvx <package>` | `package` | 有 uv 且不想建 venv |
 | `http` | 直连远端 URL | `url`、`headers` | 托管式服务（GitHub 官方 MCP 等） |
 
@@ -339,6 +339,21 @@ AutoClip 1.6.9 的 Whisper 探测，在 MCP stdio 进程里会继承协议 stdin
 
 ---
 
+## 五个真实样本的兼容性实测
+
+2026-12 用同一份 `manifest.json` 装了五个此前没有任何 DSH 插件包装过的 MCP server，每个都跑通了 `doctor` 与真实 `tools/call`：
+
+| server | 来源 | 类型 | 工具数 | 真实调用 | 结论 |
+| --- | --- | --- | --- | --- | --- |
+| duckduckgo-mcp-server 0.7.0 | nickclyde/duckduckgo-mcp-server | pip-venv | 3 | `fetch_content` 返回正文 | 通；`search` 被 DuckDuckGo 反爬拦（需 `[browser]` extra） |
+| excel-mcp-server 2.5.0 | haris-musa/excel-mcp-server | pip-venv + `args: ["stdio"]` | 46 | `create_workbook` 建出 .xlsx | 通；必须带 `stdio` 子命令 |
+| arxiv-mcp-server 0.8.2 | blazickjp/arxiv-mcp-server | pip-venv | 19 | `list_papers` 返回存储内容 | 通；`search_papers` 遇 arXiv 429 限流 |
+| @modelcontextprotocol/server-memory 2.2.3 | 官方 reference | npx | 9 | `read_graph` 返回图谱 JSON | 通 |
+| mcp-server-git 2026.8.18 | 官方 reference | pip-venv + `args: ["--repository", ...]` | 12 | `git_status` 读出分支与改动 | 通；GitPython 需找得到 `git.exe` |
+
+这五个默认 `enabled: false`：留在清单里当实践记录，不占启动时间。要用时在面板点「启用」，或 `mcp-dock enable <id>`。
+
+---
 ## 故障排查
 
 | 症状 | 原因 | 处理 |
@@ -359,6 +374,11 @@ AutoClip 1.6.9 的 Whisper 探测，在 MCP stdio 进程里会继承协议 stdin
 - **版本探测依赖 registry**：离线时 `outdated` 会报失败，不影响已装的服务
 - **Windows 优先**：pip-venv 的 venv 路径是 Windows 风格（`Scripts/*.exe`）；Linux/macOS 用 `npx` / `http` 没问题
 - **npm 上只有 0.1.0–0.1.2**：0.1.3 起改走 GitHub git 源（2FA 挡住 npm 发布）
+- **pip-venv 的版本探测与安装走两个源**：`outdated` 查 pypi.org，安装走 `indexUrl`（默认阿里云镜像）。镜像滞后时会报 `No matching distribution found`（例如 excel-mcp-server 2.5.1）——把 manifest 的 `version` 改成镜像里有的版本，或给条目加 `pythonIndex` 指官方源
+- **uvx 需要本机有 uvx**：DSH 默认运行时只有 node / pnpm / python；没有 uvx 时这类条目 `install` 直接报 `uvx not found on PATH`
+- **依赖外部 CLI 的 server 要显式给环境**：dock 给子进程的是白名单 env，PATH 默认只含 node、Windows 目录和常见 Git for Windows 路径。像 `mcp-server-git` 需要 GitPython 找得到 `git.exe`，本机没有 Git for Windows 时用 manifest 的 `env.GIT_PYTHON_GIT_EXECUTABLE` 指到任意 git
+- **manifest 并发写**：已改为先写临时文件再 rename，并与磁盘上已有的 server 合并，两个进程同时装不同 server 不会互相覆盖；`remove --forget` 用内部 `_removed` 墓碑保证删除不被合并复活
+- **doctor 会带回 stderr 摘要**：失败时输出最后几行（如 `exited 1 :: ImportError: Bad git executable.`），不用再手工 probe
 
 ---
 

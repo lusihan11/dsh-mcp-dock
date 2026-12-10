@@ -260,7 +260,7 @@ mcp-dock ui [port]                 # start the panel manually
 | kind | How it runs | Fields | Best for |
 | --- | --- | --- | --- |
 | `npx` | `npx <package>@<version>` | `package`, `version` | Official TS/JS MCPs, zero install |
-| `pip-venv` | managed venv at `~/.dsh/mcp/<id>/venv` | `package`, `version`, `command` | Python MCPs with heavy deps |
+| `pip-venv` | managed venv at `~/.dsh/mcp/<id>/venv`, `args` supported | `package`, `version`, `command`, `args` | Python MCPs with heavy deps |
 | `uvx` | `uvx <package>` | `package` | You have uv and want no venv |
 | `http` | remote URL | `url`, `headers` | Hosted services (e.g. GitHub MCP) |
 
@@ -321,6 +321,21 @@ That is exactly why server-level patches exist: no fork, no manual re-patching, 
 
 ---
 
+## Compatibility test: five real servers
+
+In 2026-12 five MCP servers that no DSH plugin had wrapped before were installed from one `manifest.json`, and each passed both `doctor` and a real `tools/call`:
+
+| server | source | kind | tools | real call | verdict |
+| --- | --- | --- | --- | --- | --- |
+| duckduckgo-mcp-server 0.7.0 | nickclyde/duckduckgo-mcp-server | pip-venv | 3 | `fetch_content` returned page text | works; `search` blocked by DDG anti-bot (needs the `[browser]` extra) |
+| excel-mcp-server 2.5.0 | haris-musa/excel-mcp-server | pip-venv + `args: ["stdio"]` | 46 | `create_workbook` wrote an .xlsx | works; needs the `stdio` subcommand |
+| arxiv-mcp-server 0.8.2 | blazickjp/arxiv-mcp-server | pip-venv | 19 | `list_papers` returned storage | works; `search_papers` hit arXiv HTTP 429 |
+| @modelcontextprotocol/server-memory 2.2.3 | official reference | npx | 9 | `read_graph` returned graph JSON | works |
+| mcp-server-git 2026.8.18 | official reference | pip-venv + `args: ["--repository", ...]` | 12 | `git_status` reported branch and changes | works; GitPython must find `git.exe` |
+
+All five ship with `enabled: false`: kept in the manifest as evidence, costing no startup time. Flip them on in the panel or with `mcp-dock enable <id>`.
+
+---
 ## Troubleshooting
 
 | Symptom | Cause | Fix |
@@ -341,6 +356,11 @@ That is exactly why server-level patches exist: no fork, no manual re-patching, 
 - **Version probing needs the registry** — `outdated` fails offline; installed servers are unaffected
 - **Windows-first** — pip-venv paths are Windows-style (`Scripts/*.exe`); `npx` / `http` work anywhere
 - **npm only has 0.1.0–0.1.2** — 0.1.3+ ships from GitHub (2FA blocks npm publish)
+- **pip-venv probes and installs from two different sources** — `outdated` asks pypi.org while installs go through `indexUrl` (Aliyun mirror by default). When the mirror lags you get `No matching distribution found` (e.g. excel-mcp-server 2.5.1): pin `version` to what the mirror has, or add `pythonIndex` pointing at the official index
+- **uvx entries need uvx on the machine** — the default DSH runtime ships node / pnpm / python only; without uvx those entries fail with `uvx not found on PATH`
+- **Servers that shell out need explicit env** — the dock hands children a whitelisted env whose PATH covers node, the Windows directories and the usual Git for Windows locations. `mcp-server-git` needs GitPython to find `git.exe`; on a machine without Git for Windows point `env.GIT_PYTHON_GIT_EXECUTABLE` at any git binary
+- **Concurrent manifest writes** — writes go to a temp file and are renamed into place, merged with the servers already on disk, so two processes installing different servers no longer clobber each other; `remove --forget` uses an internal `_removed` tombstone so a delete cannot be resurrected by the merge
+- **doctor surfaces stderr** — failures now include the last stderr lines (e.g. `exited 1 :: ImportError: Bad git executable.`) instead of a bare exit code
 
 ---
 
