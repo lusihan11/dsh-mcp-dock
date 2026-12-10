@@ -102,11 +102,11 @@
         },
         {
           "version": "0.1.5",
-          "publishTimestamp": 1796901377,
+          "publishTimestamp": 1796905835,
           "source": {
             "type": "git",
             "url": "https://github.com/lusihan11/dsh-mcp-dock",
-            "commit": "1a2fdd92c79ef1199d6bc9e6fedc659e9f0b0d92"
+            "commit": "397e032a6f6f3fcfeab0c510611c5e2661a5e2c2"
           },
           "engines": {
             "dsh": ">=0.2.0-0 <0.4.0-0"
