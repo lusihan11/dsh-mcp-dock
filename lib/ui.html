@@ -51,7 +51,7 @@ function render() {
     tr.appendChild(el('td', 'dim', s.kind));
     tr.appendChild(el('td', 'dim', s.version));
     var tdOn = el('td');
-    var b = el('button', '', s.installed ? '停用' : '启用');
+    var b = el('button', '', (s.installed && s.enabled !== false) ? '停用' : '启用');
     b.onclick = function () { toggle(s.id, b); };
     tdOn.appendChild(b);
     tr.appendChild(tdOn);
@@ -88,7 +88,7 @@ function toggle(id, btn) {
     .then(function (j) {
       btn.disabled = false;
       if (!j.ok) { msg(j.error || '失败'); return; }
-      msg(id + (j.installed ? ' 已启用' : ' 已停用') + '（patch 已重写，DSH 热加载生效）');
+      msg(id + (j.enabled ? ' 已启用' : ' 已停用') + '（patch 已重写，DSH 热加载生效）');
       if (j.state) { STATE = j.state; render(); } else { load(); }
     }).catch(function (e) { btn.disabled = false; msg('失败：' + e.message); });
 }
