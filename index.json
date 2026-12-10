@@ -123,6 +123,18 @@
           "engines": {
             "dsh": ">=0.2.0-0 <0.4.0-0"
           }
+        },
+        {
+          "version": "0.1.7",
+          "publishTimestamp": 1796921154,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/lusihan11/dsh-mcp-dock",
+            "commit": "bbe8c3d702271cf15c43eea520114a67fd2cf06d"
+          },
+          "engines": {
+            "dsh": ">=0.2.0-0 <0.4.0-0"
+          }
         }
       ]
     }
