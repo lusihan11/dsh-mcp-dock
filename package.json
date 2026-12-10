@@ -1,6 +1,6 @@
 {
   "name": "dsh-mcp-dock",
-  "version": "0.1.5",
+  "version": "0.1.6",
   "description": "MCP Dock for DeepSeek Harness: one manifest to install, toggle, doctor and test-call MCP servers (npx / pip-venv / uvx / http), auto-started with DSH and never touching app.asar.",
   "keywords": [
     "dsh-plugin",
