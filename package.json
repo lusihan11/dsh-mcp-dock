@@ -1,13 +1,21 @@
 {
   "name": "dsh-mcp-dock",
-  "version": "0.1.3",
-  "description": "One manifest, one bridge block, many MCP servers for DeepSeek Harness — install, toggle, doctor and call MCP servers from one panel.",
+  "version": "0.1.4",
+  "description": "MCP Dock for DeepSeek Harness: one manifest to install, toggle, doctor and test-call MCP servers (npx / pip-venv / uvx / http), auto-started with DSH and never touching app.asar.",
   "keywords": [
     "dsh-plugin",
     "deepseek-harness",
+    "dsh",
     "mcp",
     "mcp-client",
-    "cordis"
+    "mcp-server",
+    "mcp-manager",
+    "mcp-marketplace",
+    "model-context-protocol",
+    "cordis",
+    "json-rpc",
+    "plugin-manager",
+    "windows"
   ],
   "license": "MIT",
   "author": "lusihan11",
