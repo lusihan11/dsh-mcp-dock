@@ -199,12 +199,14 @@ Below that: a **tool playground** — pick server, pick tool, paste JSON, call, 
 mcp-dock list                      # manifest + live status
 mcp-dock search <keyword>          # fuzzy search id / title / package
 mcp-dock add <json|url>            # add a server entry
+mcp-dock probe <pkg[@ver]>         # can this package act as an MCP server? (--add to keep it)
 mcp-dock discover <owner/repo>     # read server.json / .mcp.json from a repo
 mcp-dock auth <id> Header=value    # write an auth header (env:VAR expansion supported)
 mcp-dock install <id>              # venv / package / patches
 mcp-dock enable|disable <id>       # write / remove the bridge row
 mcp-dock patch [id]                # reapply patches without reinstalling
 mcp-dock doctor [id]               # real handshake, tool count
+mcp-dock warm [id|all]             # download-only warm-up for npx / uvx entries
 mcp-dock call <id> <tool> '<json>' # invoke a tool directly
 mcp-dock latest <id>               # upstream latest version
 mcp-dock outdated                  # what is behind
@@ -321,7 +323,9 @@ That is exactly why server-level patches exist: no fork, no manual re-patching, 
 
 ---
 
-## Compatibility test: five real servers
+## Compatibility test
+
+### Five hand-verified servers
 
 In 2026-12 five MCP servers that no DSH plugin had wrapped before were installed from one `manifest.json`, and each passed both `doctor` and a real `tools/call`:
 
@@ -334,6 +338,24 @@ In 2026-12 five MCP servers that no DSH plugin had wrapped before were installed
 | mcp-server-git 2026.8.18 | official reference | pip-venv + `args: ["--repository", ...]` | 12 | `git_status` reported branch and changes | works; GitPython must find `git.exe` |
 
 All five ship with `enabled: false`: kept in the manifest as evidence, costing no startup time. Flip them on in the panel or with `mcp-dock enable <id>`.
+
+### Pass rate across 40 random npm packages
+
+In 2026-12, 40 packages were sampled at random from npm `keywords:mcp-server` (14,089 packages at the time), each launched as `npx -y <pkg>` and sent `initialize` + `tools/list` with a 45 s timeout:
+
+| Outcome | Count | Share |
+| --- | --- | --- |
+| Works out of the box (returned a tool list) | 26 | **65%** |
+| Works after config (credentials / Windows restriction / slow download) | 4 | 10% |
+| Cannot act as an MCP server at all | 10 | **25%** |
+
+All 10 failures were the package's fault, not the client's: 5 are CLI tools that exit immediately, 3 declare no executable `bin` (`could not determine executable to run`), 2 crash on startup (native module ABI).
+
+Of the 26 working ones, **12 (46%) took over 20 seconds on first start** — pure npx download and unpack. Hence:
+
+- `npx -y <pkg>` already covers roughly two thirds of the npm MCP ecosystem; no per-package adapter is needed.
+- The value in the remaining third is explaining *why* it failed — that is the `reason:` line `probe` prints.
+- Do not put npx-backed servers on the host cold-start path, or run `warm` once.
 
 ---
 ## Troubleshooting

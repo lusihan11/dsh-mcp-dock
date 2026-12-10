@@ -207,6 +207,7 @@ Node 不在 PATH 时用完整路径，或者 `npx dsh-mcp-dock`。
 | `list` | 清单 + 实况 | 每个 server 的 kind / 版本 / 是否启用 / 是否装了 / patch 行在不在 |
 | `search <关键词>` | 搜清单 | 按 id / title / package 模糊搜 |
 | `add <json \| url>` | 加一个 server | 直接贴 JSON，或给 GitHub 仓库地址自动解析 |
+| `probe <pkg[@ver]>` | 探测能不能用 | 不写清单、不动 patch：真握手，报工具数；失败时把裸报错翻译成人话。`--add` 直接收进清单，`--args "mcp"` 传子命令，`--json` 给脚本用 |
 | `discover <owner/repo>` | 从仓库发现 | 读仓库里的 `server.json` / `.mcp.json`，生成清单条目 |
 | `auth <id> <Header>=<value>` | 写认证头 | 支持 `env:VAR` 从环境变量展开；**最终明文落盘** |
 | `install <id>` | 装 | pip-venv 建托管 venv；npx 解析包；装完自动打补丁 |
@@ -214,6 +215,7 @@ Node 不在 PATH 时用完整路径，或者 `npx dsh-mcp-dock`。
 | `enable <id>` / `disable <id>` | 开关 | 写 / 摘 `cordis.patch.yml` 里的桥接行 |
 | `patch [id]` | 只打补丁 | 不重装，只把 `SERVER_PATCHES` 里的补丁幂等重打一遍 |
 | `doctor [id]` | 体检 | 真握手，报告工具数；不带 id 检查全部已装 |
+| `warm [id\|all]` | 预热缓存 | 只下载不启服务（npx / uvx）；把首次 20-45s 降到 1-3s |
 | `call <id> <tool> '<json>'` | 调工具 | 例：`call autoclip get_version '{}'` |
 | `latest <id>` | 查最新版 | pip-venv 查 PyPI，npx 查 npm |
 | `outdated` | 谁落后了 | 遍历已装的，对比 pinned 与 latest |
@@ -231,7 +233,26 @@ mcp-dock doctor autoclip           # 能用吗
 mcp-dock call autoclip get_version '{}'
 mcp-dock outdated                  # 该升级谁
 mcp-dock update                    # 全升
+mcp-dock probe some-pkg --add      # 这个新包能不能用？能用就收进来
+mcp-dock warm                      # 预热，下次启动不卡
 ```
+
+### probe：先问「能不能用」，再决定装不装
+
+```bash
+mcp-dock probe @iris-eval/mcp-server
+# probe @iris-eval/mcp-server@latest ... ok (12 tools)  18.9s
+#   slow first run (npx download); cached runs are usually 1-3s
+
+mcp-dock probe aws-lambda-mcp-server@2.0.3
+# probe ... fail (exited 1 :: npm error could not determine executable to run)  3.4s
+#   reason: package declares no bin — it is a library, not an MCP server
+
+mcp-dock probe screenbench@0.2.6 --args "mcp" --add
+# -> added as "screenbench" (installed=false, enabled=false)
+```
+
+`probe` 只做一件事：起一个临时进程、发 `initialize` + `tools/list`，然后杀掉。不写清单、不动 patch，所以拿它筛新包是零成本的。
 
 ---
 
@@ -339,7 +360,9 @@ AutoClip 1.6.9 的 Whisper 探测，在 MCP stdio 进程里会继承协议 stdin
 
 ---
 
-## 五个真实样本的兼容性实测
+## 兼容性实测
+
+### 手工验证的五个
 
 2026-12 用同一份 `manifest.json` 装了五个此前没有任何 DSH 插件包装过的 MCP server，每个都跑通了 `doctor` 与真实 `tools/call`：
 
@@ -352,6 +375,24 @@ AutoClip 1.6.9 的 Whisper 探测，在 MCP stdio 进程里会继承协议 stdin
 | mcp-server-git 2026.8.18 | 官方 reference | pip-venv + `args: ["--repository", ...]` | 12 | `git_status` 读出分支与改动 | 通；GitPython 需找得到 `git.exe` |
 
 这五个默认 `enabled: false`：留在清单里当实践记录，不占启动时间。要用时在面板点「启用」，或 `mcp-dock enable <id>`。
+
+### 40 个随机 npm 包的真实通过率
+
+2026-12 从 npm `keywords:mcp-server`（当时 14,089 个包）随机抽 40 个，逐个 `npx -y <pkg>` 拉起，发 `initialize` + `tools/list`，45 秒超时：
+
+| 结果 | 数量 | 占比 |
+| --- | --- | --- |
+| 开箱即用（拿到工具列表） | 26 | **65%** |
+| 补配置可用（缺凭据 / Windows 平台限制 / 下载未完成） | 4 | 10% |
+| 根本不能当 MCP server 用 | 10 | **25%** |
+
+10 个不可用的原因全部出在包本身：5 个是 CLI 工具（启动即 `exit 0`）、3 个包里没声明可执行 bin（`could not determine executable to run`）、2 个启动即崩溃（原生模块 ABI 不匹配）。
+
+另外 26 个可用的里，**12 个（46%）首次启动超过 20 秒**——全是 npx 首次下载解包。所以：
+
+- 默认 `npx -y <pkg>` 就覆盖了约 2/3 的 npm MCP 生态，不需要为每个包写适配代码；
+- 剩下 1/3 的价值在**把失败原因说清楚**，所以有了 `probe` 的 `reason:` 那一行；
+- 别把 npx 型 server 挂在宿主冷启动路径上，或者先 `warm` 一次。
 
 ---
 ## 故障排查
