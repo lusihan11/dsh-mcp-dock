@@ -19,12 +19,12 @@
         "工具与能力"
       ],
       "description": {
-        "zh": "把 MCP 服务器当插件管：清单化管理 pip-venv / npx / http 三种来源，一键安装、启停、体检、调用；在 DSH 设置里加「MCP 拓展坞」页，启动时自动拉起本地服务。",
-        "en": "Manage MCP servers like plugins: list, install, enable/disable, health-check and call pip-venv / npx / http sources; adds an MCP Dock page and auto-starts its local service with DSH."
+        "zh": "把 MCP 服务器当插件管：一份清单管理 npx / pip-venv / uvx / http 四种来源，安装、启停、体检、工具试调都在面板里；DSH 启动自动拉起，升级不丢。",
+        "en": "Manage MCP servers like plugins: one manifest for npx / pip-venv / uvx / http sources with install, toggle, doctor and a tool playground; auto-starts with DSH and survives upgrades."
       },
       "install": "github:lusihan11/dsh-mcp-dock",
       "added": "2026-12-09",
-      "git": "git+https://github.com/lusihan11/dsh-mcp-dock.git#6d3617f7a4c6a4d88a4ac113b7dc0719e7216bbd"
+      "git": "git+https://github.com/lusihan11/dsh-mcp-dock.git#b8af1ef77570835c7dabdb850c7aaf86334f6ee2"
     }
   ]
 }

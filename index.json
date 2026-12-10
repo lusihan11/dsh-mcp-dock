@@ -5,8 +5,8 @@
     "zh": "lusihan11 的 DSH 插件"
   },
   "description": {
-    "en": "Self-published DSH plugins.",
-    "zh": "自建 DSH 插件索引。"
+    "en": "Self-published DeepSeek Harness plugins — MCP Dock and friends.",
+    "zh": "自建的 DeepSeek Harness 插件索引。"
   },
   "metadata": {
     "categories": {},
@@ -21,8 +21,8 @@
         "zh": "MCP 拓展坞"
       },
       "description": {
-        "en": "Manage external MCP servers for DSH as a plugin: install, enable/disable, health check and test-call, from a browser UI or the CLI. Starts with DSH.",
-        "zh": "把 MCP 服务器当插件管：安装、开关、体检、试调用，浏览器界面 + CLI 双入口，DSH 启动自动拉起。"
+        "en": "MCP Dock for DSH: one manifest to install, toggle, doctor and test-call MCP servers (npx / pip-venv / uvx / http). Adds an MCP Dock page, auto-starts its local service with DSH, and survives DSH upgrades.",
+        "zh": "把 MCP 服务器当插件管：一份清单管理 npx / pip-venv / uvx / http 四种来源，安装、启停、体检、工具试调都在面板里；DSH 启动自动拉起，升级不丢。"
       },
       "author": "lusihan11",
       "homepage": "https://github.com/lusihan11/dsh-mcp-dock",
@@ -33,6 +33,11 @@
         "keywords": [
           "mcp",
           "mcp-dock",
+          "mcp-manager",
+          "mcp-server",
+          "model-context-protocol",
+          "deepseek-harness",
+          "dsh-plugin",
           "dock",
           "manager",
           "marketplace"
@@ -78,6 +83,18 @@
             "type": "git",
             "url": "https://github.com/lusihan11/dsh-mcp-dock",
             "commit": "6d3617f7a4c6a4d88a4ac113b7dc0719e7216bbd"
+          },
+          "engines": {
+            "dsh": ">=0.2.0-0 <0.4.0-0"
+          }
+        },
+        {
+          "version": "0.1.4",
+          "publishTimestamp": 1796889193,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/lusihan11/dsh-mcp-dock",
+            "commit": "b8af1ef77570835c7dabdb850c7aaf86334f6ee2"
           },
           "engines": {
             "dsh": ">=0.2.0-0 <0.4.0-0"
