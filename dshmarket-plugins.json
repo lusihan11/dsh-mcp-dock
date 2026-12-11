@@ -24,8 +24,9 @@
       },
       "install": "dsh-mcp-dock",
       "added": "2026-12-09",
-      "git": "git+https://github.com/lusihan11/dsh-mcp-dock.git#8158ee5",
-      "npm": "dsh-mcp-dock"
+      "git": "git+https://github.com/lusihan11/dsh-mcp-dock.git#e516d36dbc4b4b5fff07087a470146cc33ac3fa8",
+      "npm": "dsh-mcp-dock",
+      "updated": "2026-12-11"
     }
   ]
 }
