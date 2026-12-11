@@ -108,7 +108,7 @@ Three design rules:
 
 ## Install
 
-> Current version **0.1.4**. **Note: npm only has 0.1.0–0.1.2** — 0.1.3+ ships from a GitHub git source (npm publish is blocked by 2FA). Every method below gets 0.1.4.
+> Current version **0.1.7**, published to both channels: `npm i dsh-mcp-dock@0.1.7` and `github:lusihan11/dsh-mcp-dock#v0.1.7` install the exact same code. All three methods below get 0.1.7.
 
 ### Option 1: DSH plugin market (recommended)
 
@@ -122,13 +122,16 @@ In DSH: **Plugins → Market → Index sources → Add** that URL, search `MCP D
 
 > Why add it manually: DSH's market does not scan npm by default; it reads the index sources you configure (`indexes` defaults to `[]` in `@deepseek-ai/dsh-plugin-market`). This JSON is generated to its `parseMarketIndex` spec.
 
-### Option 2: CLI (git source)
+### Option 2: CLI (npm source)
 
 ```bash
-# pnpm github: spec, version pinned by tag
-pnpm add -w "github:lusihan11/dsh-mcp-dock#v0.1.4"
+# npm registry (recommended, version number equals the tag)
+pnpm add -w dsh-mcp-dock@0.1.7
 
-# or pin an exact commit
+# GitHub tag when npm is unreachable — identical content
+pnpm add -w "github:lusihan11/dsh-mcp-dock#v0.1.7"
+
+# pin an exact commit for full reproducibility
 pnpm add -w "github:lusihan11/dsh-mcp-dock#<sha>"
 ```
 
@@ -139,7 +142,7 @@ Then add `"dsh-mcp-dock"` to `dsh.profile.bundles` in `~/.dsh/profiles/desktop/p
 ### Option 3: Manually
 
 ```bash
-git clone --depth 1 --branch v0.1.4 https://github.com/lusihan11/dsh-mcp-dock.git
+git clone --depth 1 --branch v0.1.7 https://github.com/lusihan11/dsh-mcp-dock.git
 cp -r dsh-mcp-dock ~/.dsh/profiles/desktop/node_modules/
 ```
 
@@ -148,7 +151,7 @@ In `~/.dsh/profiles/desktop/package.json`:
 ```jsonc
 {
   "dependencies": {
-    "dsh-mcp-dock": "github:lusihan11/dsh-mcp-dock#v0.1.4"   // NOT "0.1.0" — npm has no newer release
+    "dsh-mcp-dock": "0.1.7"   // either form works: npm version, or github:lusihan11/dsh-mcp-dock#v0.1.7
   },
   "dsh": {
     "profile": {
@@ -377,7 +380,7 @@ Of the 26 working ones, **12 (46%) took over 20 seconds on first start** — pur
 - **No OAuth flow for http** — use `mcp-dock auth <id> Authorization=...`; the value is stored **in plain text** in the manifest (personal machines only)
 - **Version probing needs the registry** — `outdated` fails offline; installed servers are unaffected
 - **Windows-first** — pip-venv paths are Windows-style (`Scripts/*.exe`); `npx` / `http` work anywhere
-- **npm only has 0.1.0–0.1.2** — 0.1.3+ ships from GitHub (2FA blocks npm publish)
+- **0.1.3–0.1.6 shipped from GitHub only** — npm publish was blocked by 2FA back then. **0.1.7+ publishes to both channels** with identical content; prefer npm
 - **pip-venv probes and installs from two different sources** — `outdated` asks pypi.org while installs go through `indexUrl` (Aliyun mirror by default). When the mirror lags you get `No matching distribution found` (e.g. excel-mcp-server 2.5.1): pin `version` to what the mirror has, or add `pythonIndex` pointing at the official index
 - **uvx entries need uvx on the machine** — the default DSH runtime ships node / pnpm / python only; without uvx those entries fail with `uvx not found on PATH`
 - **Servers that shell out need explicit env** — the dock hands children a whitelisted env whose PATH covers node, the Windows directories and the usual Git for Windows locations. `mcp-server-git` needs GitPython to find `git.exe`; on a machine without Git for Windows point `env.GIT_PYTHON_GIT_EXECUTABLE` at any git binary

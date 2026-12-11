@@ -108,7 +108,7 @@ MCP 的协议层（`initialize` / `tools/list` / `tools/call`）已经统一了�
 
 ## 安装
 
-> 当前版本 **0.1.4**。**注意：npm 上没有 0.1.3 / 0.1.4**（发布 2FA 挡住），插件走 **GitHub git 源**。下面的装法都能拿到 0.1.4。
+> 当前版本 **0.1.7**，npm 与 GitHub 双通道同步发布：`npm i dsh-mcp-dock@0.1.7` 与 `github:lusihan11/dsh-mcp-dock#v0.1.7` 装到的是同一份代码。下面三种装法都能拿到 0.1.7。
 
 ### 方式一：DSH 插件市场（推荐）
 
@@ -122,13 +122,16 @@ DSH 里 **插件 → 插件市场 → 索引源 → 添加** 上面这个 URL，
 
 > 为什么需要手动加索引源：DSH 的插件市场默认不扫 npm，它读的是你配置的索引源列表（源码 `@deepseek-ai/dsh-plugin-market` 的 `indexes` 默认 `[]`）。这个 JSON 就是按它的 `parseMarketIndex` 规范生成的。
 
-### 方式二：命令行（git 源）
+### 方式二：命令行（npm 源）
 
 ```bash
-# 用 pnpm 的 github: spec（推荐，版本由 tag 锁定）
-pnpm add -w "github:lusihan11/dsh-mcp-dock#v0.1.4"
+# npm 官方源（推荐，版本号即 tag）
+pnpm add -w dsh-mcp-dock@0.1.7
 
-# 或者钉死 commit，不随 tag 漂移
+# npm 不通时走 GitHub tag，内容是同一份
+pnpm add -w "github:lusihan11/dsh-mcp-dock#v0.1.7"
+
+# 需要绝对可复现就钉死 commit
 pnpm add -w "github:lusihan11/dsh-mcp-dock#<sha>"
 ```
 
@@ -139,7 +142,7 @@ pnpm add -w "github:lusihan11/dsh-mcp-dock#<sha>"
 ### 方式三：手动放包
 
 ```bash
-git clone --depth 1 --branch v0.1.4 https://github.com/lusihan11/dsh-mcp-dock.git
+git clone --depth 1 --branch v0.1.7 https://github.com/lusihan11/dsh-mcp-dock.git
 cp -r dsh-mcp-dock ~/.dsh/profiles/desktop/node_modules/
 ```
 
@@ -148,7 +151,7 @@ cp -r dsh-mcp-dock ~/.dsh/profiles/desktop/node_modules/
 ```jsonc
 {
   "dependencies": {
-    "dsh-mcp-dock": "github:lusihan11/dsh-mcp-dock#v0.1.4"   // 不要写 "0.1.0" —— npm 上没有新版本
+    "dsh-mcp-dock": "0.1.7"   // 两种写法都行：npm 版本号，或 github:lusihan11/dsh-mcp-dock#v0.1.7
   },
   "dsh": {
     "profile": {
@@ -414,7 +417,7 @@ AutoClip 1.6.9 的 Whisper 探测，在 MCP stdio 进程里会继承协议 stdin
 - **http 类型不自带 OAuth 流程**：需要 token 的 server 用 `mcp-dock auth <id> Authorization=...` 写进 manifest（**明文落盘**，只适合个人机器）
 - **版本探测依赖 registry**：离线时 `outdated` 会报失败，不影响已装的服务
 - **Windows 优先**：pip-venv 的 venv 路径是 Windows 风格（`Scripts/*.exe`）；Linux/macOS 用 `npx` / `http` 没问题
-- **npm 上只有 0.1.0–0.1.2**：0.1.3 起改走 GitHub git 源（2FA 挡住 npm 发布）
+- **0.1.3–0.1.6 只在 GitHub**：那几版 npm 发布卡在 2FA。**0.1.7 起双通道同步**，npm 与 git tag 内容一致，优先用 npm
 - **pip-venv 的版本探测与安装走两个源**：`outdated` 查 pypi.org，安装走 `indexUrl`（默认阿里云镜像）。镜像滞后时会报 `No matching distribution found`（例如 excel-mcp-server 2.5.1）——把 manifest 的 `version` 改成镜像里有的版本，或给条目加 `pythonIndex` 指官方源
 - **uvx 需要本机有 uvx**：DSH 默认运行时只有 node / pnpm / python；没有 uvx 时这类条目 `install` 直接报 `uvx not found on PATH`
 - **依赖外部 CLI 的 server 要显式给环境**：dock 给子进程的是白名单 env，PATH 默认只含 node、Windows 目录和常见 Git for Windows 路径。像 `mcp-server-git` 需要 GitPython 找得到 `git.exe`，本机没有 Git for Windows 时用 manifest 的 `env.GIT_PYTHON_GIT_EXECUTABLE` 指到任意 git

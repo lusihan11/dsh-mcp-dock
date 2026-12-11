@@ -21,8 +21,8 @@
         "zh": "MCP 拓展坞"
       },
       "description": {
-        "en": "MCP Dock for DSH: one manifest to install, toggle, doctor and test-call MCP servers (npx / pip-venv / uvx / http). Adds an MCP Dock page, auto-starts its local service with DSH, and survives DSH upgrades.",
-        "zh": "把 MCP 服务器当插件管：一份清单管理 npx / pip-venv / uvx / http 四种来源，安装、启停、体检、工具试调都在面板里；DSH 启动自动拉起，升级不丢。"
+        "en": "MCP Dock for DSH: one manifest to install, toggle, doctor and test-call MCP servers (npx / pip-venv / uvx / http), with probe-before-install and cache warming. Adds an MCP Dock page, auto-starts its local service with DSH, and survives DSH upgrades.",
+        "zh": "把 MCP 服务器当插件管：一份清单管理 npx / pip-venv / uvx / http 四种来源，安装前先 probe、装完可 warm 缓存，安装、启停、体检、工具试调都在面板里；DSH 启动自动拉起，升级不丢。"
       },
       "author": "lusihan11",
       "homepage": "https://github.com/lusihan11/dsh-mcp-dock",
@@ -128,9 +128,7 @@
           "version": "0.1.7",
           "publishTimestamp": 1796921154,
           "source": {
-            "type": "git",
-            "url": "https://github.com/lusihan11/dsh-mcp-dock",
-            "commit": "bbe8c3d702271cf15c43eea520114a67fd2cf06d"
+            "type": "npm"
           },
           "engines": {
             "dsh": ">=0.2.0-0 <0.4.0-0"
