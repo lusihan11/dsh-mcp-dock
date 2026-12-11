@@ -3,11 +3,15 @@
 [![Release](https://img.shields.io/github/v/release/lusihan11/dsh-mcp-dock?label=release)](https://github.com/lusihan11/dsh-mcp-dock/releases)
 [![License](https://img.shields.io/github/license/lusihan11/dsh-mcp-dock)](./LICENSE)
 [![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.0-6c5ce7)](https://github.com/deepseek-ai/deepseek-harness)
+[![CI](https://github.com/lusihan11/dsh-mcp-dock/actions/workflows/ci.yml/badge.svg)](https://github.com/lusihan11/dsh-mcp-dock/actions/workflows/ci.yml)
+[![npm](https://img.shields.io/npm/v/dsh-mcp-dock)](https://www.npmjs.com/package/dsh-mcp-dock)
 [![Stars](https://img.shields.io/github/stars/lusihan11/dsh-mcp-dock?style=social)](https://github.com/lusihan11/dsh-mcp-dock/stargazers)
 
 **一份清单，管所有 MCP 服务器。** 装、开、关、体检、试调、升级——在 DSH 里一个页面搞定，DSH 启动时自动拉起，**永远不用开终端敲命令**。
 
 > 给 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) 用的插件。MCP 协议本身是标准的，但**怎么启动、要哪些环境变量、超时配多久、配置写在哪**各家都不一样。拓展坞管的就是后面这层脏活。
+
+![MCP 拓展坞面板：一屏看清每个 server 的启用状态、PATCH 行、运行时健康与来源](docs/panel.png)
 
 ---
 

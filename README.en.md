@@ -3,11 +3,15 @@
 [![Release](https://img.shields.io/github/v/release/lusihan11/dsh-mcp-dock?label=release)](https://github.com/lusihan11/dsh-mcp-dock/releases)
 [![License](https://img.shields.io/github/license/lusihan11/dsh-mcp-dock)](./LICENSE)
 [![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.0-6c5ce7)](https://github.com/deepseek-ai/deepseek-harness)
+[![CI](https://github.com/lusihan11/dsh-mcp-dock/actions/workflows/ci.yml/badge.svg)](https://github.com/lusihan11/dsh-mcp-dock/actions/workflows/ci.yml)
+[![npm](https://img.shields.io/npm/v/dsh-mcp-dock)](https://www.npmjs.com/package/dsh-mcp-dock)
 [![Stars](https://img.shields.io/github/stars/lusihan11/dsh-mcp-dock?style=social)](https://github.com/lusihan11/dsh-mcp-dock/stargazers)
 
 **One manifest, every MCP server.** Install, toggle, doctor, try and upgrade MCP servers from a single page inside DeepSeek Harness — and have the service auto-start with DSH, so you **never open a terminal**.
 
 > A plugin for [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness). The MCP *protocol* is standardized; **how a server starts, which env vars it needs, what timeout to use, and where the config lives** is not. That is the mess this dock handles.
+
+![The MCP Dock panel: enable state, patch row, runtime health and source for every server in one screen](docs/panel.png)
 
 ---
 
