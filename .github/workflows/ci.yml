@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  syntax:
+    name: syntax + package (ubuntu)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Syntax check
+        run: |
+          node --check lib/index.js
+          node --check lib/dock.mjs
+          node --check lib/client.js
+      - name: Package contents
+        run: npm pack --dry-run
+
+  bootstrap:
+    name: bootstrap + idempotency (windows)
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Cold start writes runtime files
+        run: node _test/run-bootstrap.mjs
+      - name: Second start adopts the running service
+        run: node _test/run-twice.mjs
