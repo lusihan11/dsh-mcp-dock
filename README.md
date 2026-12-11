@@ -108,7 +108,7 @@ MCP 的协议层（`initialize` / `tools/list` / `tools/call`）已经统一了�
 
 ## 安装
 
-> 当前版本 **0.1.7**，npm 与 GitHub 双通道同步发布：`npm i dsh-mcp-dock@0.1.7` 与 `github:lusihan11/dsh-mcp-dock#v0.1.7` 装到的是同一份代码。下面三种装法都能拿到 0.1.7。
+> 当前版本 **0.1.8**，npm 与 GitHub 双通道同步发布：`npm i dsh-mcp-dock@0.1.8` 与 `github:lusihan11/dsh-mcp-dock#v0.1.8` 装到的是同一份代码。下面三种装法都能拿到 0.1.8。
 
 ### 方式一：DSH 插件市场（推荐）
 
@@ -126,10 +126,10 @@ DSH 里 **插件 → 插件市场 → 索引源 → 添加** 上面这个 URL，
 
 ```bash
 # npm 官方源（推荐，版本号即 tag）
-pnpm add -w dsh-mcp-dock@0.1.7
+pnpm add -w dsh-mcp-dock@0.1.8
 
 # npm 不通时走 GitHub tag，内容是同一份
-pnpm add -w "github:lusihan11/dsh-mcp-dock#v0.1.7"
+pnpm add -w "github:lusihan11/dsh-mcp-dock#v0.1.8"
 
 # 需要绝对可复现就钉死 commit
 pnpm add -w "github:lusihan11/dsh-mcp-dock#<sha>"
@@ -142,7 +142,7 @@ pnpm add -w "github:lusihan11/dsh-mcp-dock#<sha>"
 ### 方式三：手动放包
 
 ```bash
-git clone --depth 1 --branch v0.1.7 https://github.com/lusihan11/dsh-mcp-dock.git
+git clone --depth 1 --branch v0.1.8 https://github.com/lusihan11/dsh-mcp-dock.git
 cp -r dsh-mcp-dock ~/.dsh/profiles/desktop/node_modules/
 ```
 
@@ -151,7 +151,7 @@ cp -r dsh-mcp-dock ~/.dsh/profiles/desktop/node_modules/
 ```jsonc
 {
   "dependencies": {
-    "dsh-mcp-dock": "0.1.7"   // 两种写法都行：npm 版本号，或 github:lusihan11/dsh-mcp-dock#v0.1.7
+    "dsh-mcp-dock": "0.1.8"   // 两种写法都行：npm 版本号，或 github:lusihan11/dsh-mcp-dock#v0.1.8
   },
   "dsh": {
     "profile": {

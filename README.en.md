@@ -108,7 +108,7 @@ Three design rules:
 
 ## Install
 
-> Current version **0.1.7**, published to both channels: `npm i dsh-mcp-dock@0.1.7` and `github:lusihan11/dsh-mcp-dock#v0.1.7` install the exact same code. All three methods below get 0.1.7.
+> Current version **0.1.8**, published to both channels: `npm i dsh-mcp-dock@0.1.8` and `github:lusihan11/dsh-mcp-dock#v0.1.8` install the exact same code. All three methods below get 0.1.8.
 
 ### Option 1: DSH plugin market (recommended)
 
@@ -126,10 +126,10 @@ In DSH: **Plugins → Market → Index sources → Add** that URL, search `MCP D
 
 ```bash
 # npm registry (recommended, version number equals the tag)
-pnpm add -w dsh-mcp-dock@0.1.7
+pnpm add -w dsh-mcp-dock@0.1.8
 
 # GitHub tag when npm is unreachable — identical content
-pnpm add -w "github:lusihan11/dsh-mcp-dock#v0.1.7"
+pnpm add -w "github:lusihan11/dsh-mcp-dock#v0.1.8"
 
 # pin an exact commit for full reproducibility
 pnpm add -w "github:lusihan11/dsh-mcp-dock#<sha>"
@@ -142,7 +142,7 @@ Then add `"dsh-mcp-dock"` to `dsh.profile.bundles` in `~/.dsh/profiles/desktop/p
 ### Option 3: Manually
 
 ```bash
-git clone --depth 1 --branch v0.1.7 https://github.com/lusihan11/dsh-mcp-dock.git
+git clone --depth 1 --branch v0.1.8 https://github.com/lusihan11/dsh-mcp-dock.git
 cp -r dsh-mcp-dock ~/.dsh/profiles/desktop/node_modules/
 ```
 
@@ -151,7 +151,7 @@ In `~/.dsh/profiles/desktop/package.json`:
 ```jsonc
 {
   "dependencies": {
-    "dsh-mcp-dock": "0.1.7"   // either form works: npm version, or github:lusihan11/dsh-mcp-dock#v0.1.7
+    "dsh-mcp-dock": "0.1.8"   // either form works: npm version, or github:lusihan11/dsh-mcp-dock#v0.1.8
   },
   "dsh": {
     "profile": {
