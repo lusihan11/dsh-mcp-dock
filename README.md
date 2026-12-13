@@ -5,6 +5,7 @@
 [![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.0-6c5ce7)](https://github.com/deepseek-ai/deepseek-harness)
 [![CI](https://github.com/lusihan11/dsh-mcp-dock/actions/workflows/ci.yml/badge.svg)](https://github.com/lusihan11/dsh-mcp-dock/actions/workflows/ci.yml)
 [![npm](https://img.shields.io/npm/v/dsh-mcp-dock)](https://www.npmjs.com/package/dsh-mcp-dock)
+[![awesome-dsh-plugin](https://img.shields.io/badge/awesome--dsh--plugin-%E5%B7%B2%E6%94%B6%E5%BD%95-brightgreen)](https://awesome-dsh-plugin.com)
 [![Stars](https://img.shields.io/github/stars/lusihan11/dsh-mcp-dock?style=social)](https://github.com/lusihan11/dsh-mcp-dock/stargazers)
 
 **一份清单，管所有 MCP 服务器。** 装、开、关、体检、试调、升级——在 DSH 里一个页面搞定，DSH 启动时自动拉起，**永远不用开终端敲命令**。
@@ -112,9 +113,11 @@ MCP 的协议层（`initialize` / `tools/list` / `tools/call`）已经统一了�
 
 ## 安装
 
-> 当前版本 **0.1.8**，npm 与 GitHub 双通道同步发布：`npm i dsh-mcp-dock@0.1.8` 与 `github:lusihan11/dsh-mcp-dock#v0.1.8` 装到的是同一份代码。下面三种装法都能拿到 0.1.8。
+> 当前版本 **0.1.9**，npm 与 GitHub 双通道同步发布：`npm i dsh-mcp-dock@0.1.9` 与 `github:lusihan11/dsh-mcp-dock#v0.1.9` 装到的是同一份代码。下面三种装法都能拿到 0.1.9。
 
 ### 方式一：DSH 插件市场（推荐）
+
+> 已收录进 [awesome-dsh-plugin](https://awesome-dsh-plugin.com)（PR [#22444](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/pull/22444)）。该目录也是 DSH 插件市场（dshmarket）的内置数据源，所以市场里直接能搜到。
 
 本仓库同时充当一个 [format 1 插件市场索引源](https://github.com/deepseek-ai/deepseek-harness)：
 
@@ -130,10 +133,10 @@ DSH 里 **插件 → 插件市场 → 索引源 → 添加** 上面这个 URL，
 
 ```bash
 # npm 官方源（推荐，版本号即 tag）
-pnpm add -w dsh-mcp-dock@0.1.8
+pnpm add -w dsh-mcp-dock@0.1.9
 
 # npm 不通时走 GitHub tag，内容是同一份
-pnpm add -w "github:lusihan11/dsh-mcp-dock#v0.1.8"
+pnpm add -w "github:lusihan11/dsh-mcp-dock#v0.1.9"
 
 # 需要绝对可复现就钉死 commit
 pnpm add -w "github:lusihan11/dsh-mcp-dock#<sha>"
@@ -146,7 +149,7 @@ pnpm add -w "github:lusihan11/dsh-mcp-dock#<sha>"
 ### 方式三：手动放包
 
 ```bash
-git clone --depth 1 --branch v0.1.8 https://github.com/lusihan11/dsh-mcp-dock.git
+git clone --depth 1 --branch v0.1.9 https://github.com/lusihan11/dsh-mcp-dock.git
 cp -r dsh-mcp-dock ~/.dsh/profiles/desktop/node_modules/
 ```
 
@@ -155,7 +158,7 @@ cp -r dsh-mcp-dock ~/.dsh/profiles/desktop/node_modules/
 ```jsonc
 {
   "dependencies": {
-    "dsh-mcp-dock": "0.1.8"   // 两种写法都行：npm 版本号，或 github:lusihan11/dsh-mcp-dock#v0.1.8
+    "dsh-mcp-dock": "0.1.9"   // 两种写法都行：npm 版本号，或 github:lusihan11/dsh-mcp-dock#v0.1.9
   },
   "dsh": {
     "profile": {

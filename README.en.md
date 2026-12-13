@@ -5,6 +5,7 @@
 [![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.0-6c5ce7)](https://github.com/deepseek-ai/deepseek-harness)
 [![CI](https://github.com/lusihan11/dsh-mcp-dock/actions/workflows/ci.yml/badge.svg)](https://github.com/lusihan11/dsh-mcp-dock/actions/workflows/ci.yml)
 [![npm](https://img.shields.io/npm/v/dsh-mcp-dock)](https://www.npmjs.com/package/dsh-mcp-dock)
+[![awesome-dsh-plugin](https://img.shields.io/badge/awesome--dsh--plugin-listed-brightgreen)](https://awesome-dsh-plugin.com)
 [![Stars](https://img.shields.io/github/stars/lusihan11/dsh-mcp-dock?style=social)](https://github.com/lusihan11/dsh-mcp-dock/stargazers)
 
 **One manifest, every MCP server.** Install, toggle, doctor, try and upgrade MCP servers from a single page inside DeepSeek Harness — and have the service auto-start with DSH, so you **never open a terminal**.
@@ -112,9 +113,11 @@ Three design rules:
 
 ## Install
 
-> Current version **0.1.8**, published to both channels: `npm i dsh-mcp-dock@0.1.8` and `github:lusihan11/dsh-mcp-dock#v0.1.8` install the exact same code. All three methods below get 0.1.8.
+> Current version **0.1.9**, published to both channels: `npm i dsh-mcp-dock@0.1.9` and `github:lusihan11/dsh-mcp-dock#v0.1.9` install the exact same code. All three methods below get 0.1.9.
 
 ### Option 1: DSH plugin market (recommended)
+
+> Listed in [awesome-dsh-plugin](https://awesome-dsh-plugin.com) (PR [#22444](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/pull/22444)). That catalog is also the built-in data source of the DSH plugin market (dshmarket), so it shows up there too.
 
 This repo doubles as a [format 1 market index source](https://github.com/deepseek-ai/deepseek-harness):
 
@@ -130,10 +133,10 @@ In DSH: **Plugins → Market → Index sources → Add** that URL, search `MCP D
 
 ```bash
 # npm registry (recommended, version number equals the tag)
-pnpm add -w dsh-mcp-dock@0.1.8
+pnpm add -w dsh-mcp-dock@0.1.9
 
 # GitHub tag when npm is unreachable — identical content
-pnpm add -w "github:lusihan11/dsh-mcp-dock#v0.1.8"
+pnpm add -w "github:lusihan11/dsh-mcp-dock#v0.1.9"
 
 # pin an exact commit for full reproducibility
 pnpm add -w "github:lusihan11/dsh-mcp-dock#<sha>"
@@ -146,7 +149,7 @@ Then add `"dsh-mcp-dock"` to `dsh.profile.bundles` in `~/.dsh/profiles/desktop/p
 ### Option 3: Manually
 
 ```bash
-git clone --depth 1 --branch v0.1.8 https://github.com/lusihan11/dsh-mcp-dock.git
+git clone --depth 1 --branch v0.1.9 https://github.com/lusihan11/dsh-mcp-dock.git
 cp -r dsh-mcp-dock ~/.dsh/profiles/desktop/node_modules/
 ```
 
@@ -155,7 +158,7 @@ In `~/.dsh/profiles/desktop/package.json`:
 ```jsonc
 {
   "dependencies": {
-    "dsh-mcp-dock": "0.1.8"   // either form works: npm version, or github:lusihan11/dsh-mcp-dock#v0.1.8
+    "dsh-mcp-dock": "0.1.9"   // either form works: npm version, or github:lusihan11/dsh-mcp-dock#v0.1.9
   },
   "dsh": {
     "profile": {
