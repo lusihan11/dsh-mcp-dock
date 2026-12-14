@@ -113,7 +113,7 @@ Three design rules:
 
 ## Install
 
-> Current version **0.1.9**, published to both channels: `npm i dsh-mcp-dock@0.1.9` and `github:lusihan11/dsh-mcp-dock#v0.1.9` install the exact same code. All three methods below get 0.1.9.
+> Current version **0.2.1**, published to both channels: `npm i dsh-mcp-dock@0.2.1` and `github:lusihan11/dsh-mcp-dock#v0.2.1` install the exact same code. All three methods below get 0.2.1.
 
 ### Option 1: DSH plugin market (recommended)
 
@@ -133,10 +133,10 @@ In DSH: **Plugins → Market → Index sources → Add** that URL, search `MCP D
 
 ```bash
 # npm registry (recommended, version number equals the tag)
-pnpm add -w dsh-mcp-dock@0.1.9
+pnpm add -w dsh-mcp-dock@0.2.1
 
 # GitHub tag when npm is unreachable — identical content
-pnpm add -w "github:lusihan11/dsh-mcp-dock#v0.1.9"
+pnpm add -w "github:lusihan11/dsh-mcp-dock#v0.2.1"
 
 # pin an exact commit for full reproducibility
 pnpm add -w "github:lusihan11/dsh-mcp-dock#<sha>"
@@ -149,7 +149,7 @@ Then add `"dsh-mcp-dock"` to `dsh.profile.bundles` in `~/.dsh/profiles/desktop/p
 ### Option 3: Manually
 
 ```bash
-git clone --depth 1 --branch v0.1.9 https://github.com/lusihan11/dsh-mcp-dock.git
+git clone --depth 1 --branch v0.2.1 https://github.com/lusihan11/dsh-mcp-dock.git
 cp -r dsh-mcp-dock ~/.dsh/profiles/desktop/node_modules/
 ```
 
@@ -158,7 +158,7 @@ In `~/.dsh/profiles/desktop/package.json`:
 ```jsonc
 {
   "dependencies": {
-    "dsh-mcp-dock": "0.1.9"   // either form works: npm version, or github:lusihan11/dsh-mcp-dock#v0.1.9
+    "dsh-mcp-dock": "0.2.1"   // either form works: npm version, or github:lusihan11/dsh-mcp-dock#v0.2.1
   },
   "dsh": {
     "profile": {
@@ -275,8 +275,23 @@ mcp-dock ui [port]                 # start the panel manually
 | `pip-venv` | managed venv at `~/.dsh/mcp/<id>/venv`, `args` supported | `package`, `version`, `command`, `args` | Python MCPs with heavy deps |
 | `uvx` | `uvx <package>` | `package` | You have uv and want no venv |
 | `http` | remote URL | `url`, `headers` | Hosted services (e.g. GitHub MCP) |
+| `binary` | download a GitHub release asset, unpack it, run the exe | `repo`, `asset`, `find`, `args` | Go/Rust single-file MCPs with no npm/PyPI package |
 
 `pip-venv` is the nicest: the dock builds the venv, installs through your mirror, and launches the package's own executable over stdio.
+
+`binary` covers the gap for projects that ship only a GitHub release — plenty of high-star MCPs are single Go/Rust binaries (`codebase-memory-mcp`, 49k stars; `xiaohongshu-mcp`, 17k stars). No npm package, no PyPI, just a zip on the release page:
+
+```bash
+mcp-dock probe DeusData/codebase-memory-mcp --asset "codebase-memory-mcp-{os}-{arch}.zip" --find "codebase-memory-mcp\.exe$"
+#   download v0.13.0 / codebase-memory-mcp-windows-amd64.zip (49013 KB)
+#   ok (17 tools)  31.2s
+
+mcp-dock add codebase-memory-mcp --kind binary --repo DeusData/codebase-memory-mcp \
+  --asset "codebase-memory-mcp-{os}-{arch}.zip" --find "codebase-memory-mcp\.exe$"
+```
+
+Asset names are templated so one config works everywhere: `{os}` (windows/darwin/linux), `{arch}` (amd64/arm64), `{ext}` (.exe on Windows). You can also pin `assetMap` (`"windows-amd64": "xxx.zip"`) or use an `assetPattern` regex. Archives are unpacked with the system `tar`, the `find` pattern selects the executable, and the result lands in `~/.dsh/mcp/<id>/bin/`.
+
 
 ---
 

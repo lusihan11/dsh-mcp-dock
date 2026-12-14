@@ -113,7 +113,7 @@ MCP 的协议层（`initialize` / `tools/list` / `tools/call`）已经统一了�
 
 ## 安装
 
-> 当前版本 **0.1.9**，npm 与 GitHub 双通道同步发布：`npm i dsh-mcp-dock@0.1.9` 与 `github:lusihan11/dsh-mcp-dock#v0.1.9` 装到的是同一份代码。下面三种装法都能拿到 0.1.9。
+> 当前版本 **0.2.1**，npm 与 GitHub 双通道同步发布：`npm i dsh-mcp-dock@0.2.1` 与 `github:lusihan11/dsh-mcp-dock#v0.2.1` 装到的是同一份代码。下面三种装法都能拿到 0.2.1。
 
 ### 方式一：DSH 插件市场（推荐）
 
@@ -133,10 +133,10 @@ DSH 里 **插件 → 插件市场 → 索引源 → 添加** 上面这个 URL，
 
 ```bash
 # npm 官方源（推荐，版本号即 tag）
-pnpm add -w dsh-mcp-dock@0.1.9
+pnpm add -w dsh-mcp-dock@0.2.1
 
 # npm 不通时走 GitHub tag，内容是同一份
-pnpm add -w "github:lusihan11/dsh-mcp-dock#v0.1.9"
+pnpm add -w "github:lusihan11/dsh-mcp-dock#v0.2.1"
 
 # 需要绝对可复现就钉死 commit
 pnpm add -w "github:lusihan11/dsh-mcp-dock#<sha>"
@@ -149,7 +149,7 @@ pnpm add -w "github:lusihan11/dsh-mcp-dock#<sha>"
 ### 方式三：手动放包
 
 ```bash
-git clone --depth 1 --branch v0.1.9 https://github.com/lusihan11/dsh-mcp-dock.git
+git clone --depth 1 --branch v0.2.1 https://github.com/lusihan11/dsh-mcp-dock.git
 cp -r dsh-mcp-dock ~/.dsh/profiles/desktop/node_modules/
 ```
 
@@ -158,7 +158,7 @@ cp -r dsh-mcp-dock ~/.dsh/profiles/desktop/node_modules/
 ```jsonc
 {
   "dependencies": {
-    "dsh-mcp-dock": "0.1.9"   // 两种写法都行：npm 版本号，或 github:lusihan11/dsh-mcp-dock#v0.1.9
+    "dsh-mcp-dock": "0.2.1"   // 两种写法都行：npm 版本号，或 github:lusihan11/dsh-mcp-dock#v0.2.1
   },
   "dsh": {
     "profile": {
@@ -304,7 +304,7 @@ mcp-dock probe screenbench@0.2.6 --args "mcp" --add
 
 ---
 
-## 三种 server 类型
+## 五种 server 类型
 
 | kind | 怎么跑 | 关键字段 | 适合 |
 | --- | --- | --- | --- |
@@ -312,8 +312,26 @@ mcp-dock probe screenbench@0.2.6 --args "mcp" --add
 | `pip-venv` | 托管 venv：`~/.dsh/mcp/<id>/venv`，支持 `args` | `package`、`version`、`command`、`args` | Python MCP，依赖多、要隔离 |
 | `uvx` | `uvx <package>` | `package` | 有 uv 且不想建 venv |
 | `http` | 直连远端 URL | `url`、`headers` | 托管式服务（GitHub 官方 MCP 等） |
+| `binary` | 从 GitHub Release 下 asset，解包后直接跑 exe | `repo`、`asset`、`find`、`args` | Go/Rust 单文件发布的 MCP（没有 npm/PyPI 包） |
 
 **pip-venv 是最省事的一类**：拓展坞自己建 venv、走镜像源装包、再用包里的 exe 起 stdio。装完就忘，下次升级 `mcp-dock update`。
+
+**binary 是为「只有 release 没有包管理器」的那批项目准备的**。高星 MCP 里有不少是 Go/Rust 写的单文件程序（`codebase-memory-mcp` 5 万星、`xiaohongshu-mcp` 1.7 万星），既不在 npm 也不在 PyPI，只在 GitHub Release 挂一个 zip/tar.gz。以前只能人工下载解压改 yaml，现在一条命令：
+
+```bash
+# 直接探测：先下载、再握手，失败不留垃圾
+mcp-dock probe DeusData/codebase-memory-mcp --asset "codebase-memory-mcp-{os}-{arch}.zip" --find "codebase-memory-mcp\.exe$"
+# probe ...  download v0.13.0 / codebase-memory-mcp-windows-amd64.zip (49013 KB)
+#           installed ...\__probe\bin\__probe.exe
+#           ok (17 tools)  31.2s
+
+# 装进清单
+mcp-dock add codebase-memory-mcp --kind binary --repo DeusData/codebase-memory-mcp \
+  --asset "codebase-memory-mcp-{os}-{arch}.zip" --find "codebase-memory-mcp\.exe$"
+```
+
+资产名用模板写，跨平台不用改配置：`{os}`（windows/darwin/linux）、`{arch}`（amd64/arm64）、`{ext}`（Windows 上 .exe）。也可以写死 `assetMap`（`"windows-amd64": "xxx.zip"`）或用 `assetPattern` 正则。压缩包统一用系统 `tar` 解，解完按 `find` 挑出目标文件，`chmod 0755`，落在 `~/.dsh/mcp/<id>/bin/`。
+
 
 ---
 
