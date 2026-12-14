@@ -21,8 +21,8 @@
         "zh": "MCP 拓展坞"
       },
       "description": {
-        "en": "MCP Dock for DSH: one manifest to install, toggle, doctor and test-call MCP servers (npx / pip-venv / uvx / http), with probe-before-install and cache warming. Adds an MCP Dock page, auto-starts its local service with DSH, and survives DSH upgrades.",
-        "zh": "把 MCP 服务器当插件管：一份清单管理 npx / pip-venv / uvx / http 四种来源，安装前先 probe、装完可 warm 缓存，安装、启停、体检、工具试调都在面板里；DSH 启动自动拉起，升级不丢。"
+        "en": "Manage external MCP servers for DSH as a plugin: install, enable/disable, health-check and test-call over npx, pip-venv, uvx, http or GitHub-release binaries, from a browser UI or the CLI. Starts with DSH.",
+        "zh": "把 MCP 服务器当插件管：npx / pip-venv / uvx / http / GitHub release 二进制五种来源，安装、开关、体检、试调用，浏览器界面 + CLI 双入口，DSH 启动自动拉起。"
       },
       "author": "lusihan11",
       "homepage": "https://github.com/lusihan11/dsh-mcp-dock",
@@ -40,7 +40,9 @@
           "dsh-plugin",
           "dock",
           "manager",
-          "marketplace"
+          "marketplace",
+          "binary",
+          "github-releases"
         ],
         "labels": [],
         "sortKeys": {}
@@ -149,6 +151,18 @@
           "publishTimestamp": 1796997144,
           "source": {
             "type": "npm"
+          },
+          "engines": {
+            "dsh": ">=0.2.0-0 <0.4.0-0"
+          }
+        },
+        {
+          "version": "0.2.1",
+          "publishTimestamp": 1797225111,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/lusihan11/dsh-mcp-dock",
+            "commit": "2dbce9d14bcadcd3573ff94dff247eca46c2ed17"
           },
           "engines": {
             "dsh": ">=0.2.0-0 <0.4.0-0"

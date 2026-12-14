@@ -3,7 +3,7 @@
     "zh": "lusihan11 的插件",
     "en": "lusihan11 plugins"
   },
-  "updated": "2026-12-11",
+  "updated": "2026-12-14",
   "categories": {
     "tools": {
       "zh": "工具与能力",
@@ -19,14 +19,14 @@
         "工具与能力"
       ],
       "description": {
-        "zh": "把 MCP 服务器当插件管：一份清单管理 npx / pip-venv / uvx / http 四种来源，安装前先 probe 探活、装完可 warm 缓存；安装、启停、体检、工具试调都在面板里，DSH 启动自动拉起。",
-        "en": "Manage MCP servers like plugins: one manifest for npx / pip-venv / uvx / http sources with probe-before-install and cache warming, plus install, toggle, doctor and a tool playground; auto-starts with DSH."
+        "zh": "把 MCP 服务器当插件管：清单化管理 npx / pip-venv / uvx / http / GitHub release 二进制五种来源，一键安装、启停、体检、调用；在 DSH 设置里加「MCP 拓展坞」页，启动时自动拉起本地服务。",
+        "en": "Manage MCP servers like plugins: list, install, enable/disable, health-check and call npx / pip-venv / uvx / http / GitHub-release binary sources; adds an MCP Dock page and auto-starts its local service with DSH."
       },
       "install": "dsh-mcp-dock",
       "added": "2026-12-09",
-      "git": "git+https://github.com/lusihan11/dsh-mcp-dock.git#e516d36dbc4b4b5fff07087a470146cc33ac3fa8",
+      "git": "git+https://github.com/lusihan11/dsh-mcp-dock.git#2dbce9d14bcadcd3573ff94dff247eca46c2ed17",
       "npm": "dsh-mcp-dock",
-      "updated": "2026-12-11"
+      "updated": "2026-12-14"
     }
   ]
 }
